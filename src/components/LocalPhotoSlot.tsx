@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useMedia } from '../context/MediaContext';
+import { DEFAULT_SLOT_IMAGES } from '../data/schoolData';
 
 interface LocalPhotoSlotProps {
   slotId: string;
@@ -32,8 +33,17 @@ export function LocalPhotoSlot({
   const { t } = useApp();
   const { images, uploadSlotImage, removeSlotImage } = useMedia();
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const [imgError, setImgError] = useState(false);
 
-  const savedSrc = images[slotId];
+  const customSrc = images[slotId];
+  const defaultSrc = DEFAULT_SLOT_IMAGES[slotId];
+  const activeSrc = customSrc || defaultSrc;
+
+  useEffect(() => {
+    setImgError(false);
+  }, [activeSrc]);
+
+  const showImage = Boolean(activeSrc) && !imgError;
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -56,7 +66,7 @@ export function LocalPhotoSlot({
   return (
     <div
       className={`group/photo relative w-full ${aspectClass} ${roundedClass} overflow-hidden ${
-        savedSrc
+        showImage
           ? 'border border-outline-variant bg-surface-variant'
           : `${bgClass} border border-dashed border-surface-container`
       }`}
@@ -72,38 +82,47 @@ export function LocalPhotoSlot({
         />
       )}
 
-      {savedSrc ? (
+      {showImage ? (
         <>
           <img
-            src={savedSrc}
+            src={activeSrc}
             alt={title}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
             onClick={onImageClick}
-            className={`w-full h-full object-cover ${onImageClick ? 'cursor-pointer' : ''}`}
+            className={`w-full h-full object-cover transition-transform duration-300 group-hover/photo:scale-[1.02] ${
+              onImageClick ? 'cursor-pointer' : ''
+            }`}
           />
 
           {allowUpload && (
-            <div className="absolute inset-x-0 bottom-0 p-gutter-sm bg-gradient-to-t from-dark-charcoal/75 via-dark-charcoal/35 to-transparent opacity-100 sm:opacity-0 sm:group-hover/photo:opacity-100 sm:focus-within:opacity-100 transition-opacity flex items-center justify-end gap-gutter-xs">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-gutter-sm bg-gradient-to-t from-dark-charcoal/75 via-dark-charcoal/35 to-transparent opacity-100 sm:opacity-0 sm:group-hover/photo:opacity-100 sm:focus-within:opacity-100 transition-opacity flex items-center justify-end gap-gutter-xs">
               <button
                 type="button"
                 onClick={triggerUpload}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface/95 text-primary hover:bg-surface font-label text-label-sm shadow-sm transition-colors cursor-pointer"
+                className="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface/95 text-primary hover:bg-surface font-label text-label-sm shadow-sm transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                   upload
                 </span>
-                <span>{t({ ar: 'تغيير', fr: 'Changer' })}</span>
+                <span>{t({ ar: 'تغيير الصورة', fr: 'Changer' })}</span>
               </button>
-              <button
-                type="button"
-                onClick={handleRemove}
-                aria-label={t({ ar: 'حذف الصورة المحلية', fr: 'Supprimer la photo locale' })}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface/95 text-secondary hover:bg-brand-red-tint font-label text-label-sm shadow-sm transition-colors cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  delete
-                </span>
-                <span>{t({ ar: 'حذف', fr: 'Supprimer' })}</span>
-              </button>
+              {customSrc && (
+                <button
+                  type="button"
+                  onClick={handleRemove}
+                  aria-label={t({
+                    ar: 'استعادة الصورة الافتراضية',
+                    fr: "Restaurer l'image par défaut",
+                  })}
+                  className="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-surface/95 text-secondary hover:bg-brand-red-tint font-label text-label-sm shadow-sm transition-colors cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    restart_alt
+                  </span>
+                  <span>{t({ ar: 'استعادة', fr: 'Réinitialiser' })}</span>
+                </button>
+              )}
             </div>
           )}
         </>
@@ -111,7 +130,9 @@ export function LocalPhotoSlot({
         <div
           onClick={onImageClick}
           className={`w-full h-full flex flex-col items-center justify-center ${
-            compact ? 'gap-gutter-xs p-gutter-sm' : 'gap-gutter-xs sm:gap-gutter-sm p-gutter-md lg:p-gutter-lg'
+            compact
+              ? 'gap-gutter-xs p-gutter-sm'
+              : 'gap-gutter-xs sm:gap-gutter-sm p-gutter-md lg:p-gutter-lg'
           } text-center ${onImageClick ? 'cursor-pointer' : ''}`}
         >
           {iconCircle ? (

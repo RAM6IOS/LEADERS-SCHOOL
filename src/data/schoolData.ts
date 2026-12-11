@@ -10,6 +10,36 @@ import {
 export const SCHOOL_CREST_URL =
   '/assets/aistudio/898650777_1517654653505991_7357998706829902868_n_670e4bc3.jpeg';
 
+const IMG_HERO_BUILDING = '/src/assets/images/school_building_hero_1797016279603.jpg';
+const IMG_PRESCOLAIRE = '/src/assets/images/prescolaire_classroom_1797016280524.jpg';
+const IMG_PRIMAIRE = '/src/assets/images/primaire_learning_1797016281356.jpg';
+const IMG_COLLEGE = '/src/assets/images/college_science_study_1797016282526.jpg';
+const IMG_ACTIVITIES = '/src/assets/images/school_activities_art_1797016282454.jpg';
+const IMG_HONORS = '/src/assets/images/student_honors_ceremony_1797016282496.jpg';
+
+export const DEFAULT_SLOT_IMAGES: Record<string, string> = {
+  'hero-building': IMG_HERO_BUILDING,
+  'home-about-environment': IMG_PRIMAIRE,
+  'about-campus': IMG_HERO_BUILDING,
+  'stage-prescolaire': IMG_PRESCOLAIRE,
+  'stage-primaire': IMG_PRIMAIRE,
+  'stage-college': IMG_COLLEGE,
+  'life-classroom': IMG_PRIMAIRE,
+  'life-activities': IMG_ACTIVITIES,
+  'life-events': IMG_HONORS,
+  'life-cultural': IMG_ACTIVITIES,
+  'life-honors': IMG_HONORS,
+  'news-0': IMG_HERO_BUILDING,
+  'news-1': IMG_HONORS,
+  'news-2': IMG_COLLEGE,
+  'gallery-prescolaire': IMG_PRESCOLAIRE,
+  'gallery-primaire': IMG_PRIMAIRE,
+  'gallery-college': IMG_COLLEGE,
+  'gallery-activities': IMG_ACTIVITIES,
+  'gallery-events': IMG_HERO_BUILDING,
+  'gallery-honors': IMG_HONORS,
+};
+
 export const SCHOOL_INFO = {
   brandTitle: {
     ar: 'المدرسة الخاصة الرواد',
