@@ -1,0 +1,6 @@
+{
+  "name": "المدرسة الخاصة الرواد — LEADERS SCHOOL",
+  "description": "الموقع الرسمي للمدرسة الخاصة الرواد LEADERS SCHOOL في بوفاريك، البليدة — التحضيري، الابتدائي، والمتوسط.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
